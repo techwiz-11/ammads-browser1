@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ammad’s Browser</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background-color: #0D0D0D;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    /* === Boot Screen === */
+    #boot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at center, #00FFCC22, #000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: fadeOut 2s ease 3s forwards;
+      z-index: 99;
+    }
+
+    #boot h1 {
+      color: #00FFCC;
+      font-size: 2em;
+      text-shadow: 0 0 20px #00FFCC;
+      animation: flicker 1.2s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* === Background Particles === */
+    .particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: #00FFCC;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* === Browser UI === */
+    header {
+      background: #1F1F1F;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      box-shadow: 0 0 15px #00FFCC33;
+      z-index: 5;
+    }
+
+    header h2 {
+      color: #00FFCC;
+      text-shadow: 0 0 10px #00FFCC;
+    }
+
+    .clock {
+      color: #FFFFFF;
+      font-size: 0.9em;
+    }
+
+    .tab-bar {
+      background: #141414;
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      border-bottom: 2px solid #00FFCC44;
+      box-shadow: inset 0 -2px 5px #00FFCC22;
+    }
+
+    .tab {
+      background: #1F1F1F;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #FFF;
+    }
+
+    .tab:hover {
+      background: #00FFCC;
+      color: #000;
+      box-shadow: 0 0 15px #00FFCC;
+    }
+
+    .search-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 30px;
+      flex-direction: column;
+      z-index: 3;
+      position: relative;
+    }
+
+    .search-bar {
+      width: 60%;
+      padding: 12px 20px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      background: #1F1F1F;
+      color: #FFF;
+      font-size: 1.1em;
+      box-shadow: 0 0 10px #00FFCC55;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .search-bar:focus {
+      box-shadow: 0 0 20px #00FFCC;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      background: #1F1F1F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00FFCC33;
+    }
+
+    .icon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00FFCC;
+    }
+
+    .icon img {
+      width: 35px;
+      height: 35px;
+      filter: invert(1);
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      right: 20px;
+      font-size: 0.8em;
+      color: #00FFCC88;
+      text-shadow: 0 0 5px #00FFCC;
+      z-index: 3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Boot -->
+  <div id="boot">
+    <h1>Initializing Ammad’s Browser...</h1>
+  </div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Browser Interface -->
+  <header>
+    <h2>Ammad’s Browser</h2>
+    <div class="clock" id="clock"></div>
+  </header>
+
+  <div class="tab-bar">
+    <div class="tab">+ New Tab</div>
+    <div class="tab">Home</div>
+    <div class="tab">Console</div>
+  </div>
+
+  <div class="search-area">
+    <input class="search-bar" placeholder="Search the web...">
+    <div class="icons">
+      <div class="icon" onclick="openSite('https://google.com')"><img src="https://cdn-icons-png.flaticon.com/512/281/281764.png"></div>
+      <div class="icon" onclick="openSite('https://youtube.com')"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"></div>
+      <div class="icon" onclick="openSite('https://roblox.com')"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Roblox_Logo_2022.svg"></div>
+      <div class="icon" onclick="openSite('https://aternos.org')"><img src="https://aternos.org/images/icons/favicon-32x32.png"></div>
+      <div class="icon" onclick="openSite('https://gmail.com')"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png"></div>
+    </div>
+  </div>
+
+  <footer>© Ammad OS</footer>
+
+  <script>
+    // Boot Particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 80; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = 5 + Math.random() * 10 + 's';
+      p.style.opacity = Math.random();
+      particlesContainer.appendChild(p);
+    }
+
+    // Clock
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').innerText = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Open Sites
+    function openSite(url) {
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
